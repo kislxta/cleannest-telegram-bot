@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanNest — Telegram bot for cleaning requests · Case study</title>
+<meta name="description" content="Case study: a Telegram bot for a cleaning company. A 9-step quiz with an approximate price, a request card in the managers’ group, chat with the client through the bot, statuses, reminders in working hours and a copy in Google Sheets. Three languages.">
+<link rel="canonical" href="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<link rel="alternate" hreflang="en" href="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<link rel="alternate" hreflang="uk" href="https://kislxta.github.io/cleannest-telegram-bot/uk/">
+<link rel="alternate" hreflang="ru" href="https://kislxta.github.io/cleannest-telegram-bot/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CleanNest — Telegram bot for cleaning requests · Case study">
+<meta property="og:description" content="Case study: a Telegram bot for a cleaning company. A 9-step quiz with an approximate price, a request card in the managers’ group, chat with the client through the bot, statuses, reminders in working hours and a copy in Google Sheets. Three languages.">
+<meta property="og:url" content="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<meta property="og:image" content="https://kislxta.github.io/cleannest-telegram-bot/assets/media/en/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF3FC">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="./" aria-label="CleanNest"><img src="../assets/favicon.svg" width="36" height="36" alt=""><span>Clean<i>Nest</i></span></a>
+    <nav class="nav"><ul><li><a href="#task">Task</a></li><li><a href="#solution">Solution</a></li><li><a href="#demo">Demo</a></li><li><a href="#flow">How it works</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#result">Result</a></li></ul></nav>
+    <nav class="langs" aria-label="Page language"><a href="../en/" hreflang="en" lang="en" aria-current="page" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Case study · Python · aiogram 3 · Google Sheets</p>
+        <h1>Cleaning requests from Telegram straight to the managers</h1>
+        <p class="lead">The client answers a short quiz and sees an approximate price at once. The request lands in the managers’ group as a card: one tap to take it, a chat with the client through the bot, every status visible to the client, and a copy in Google Sheets for the owner.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#demo">▶ Watch the demo</a>
+          <a class="btn btn--ghost" href="#flow">How a request flows</a>
+          <a class="btn btn--contact" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Contact me to order ↗</a>
+        </div>
+        <dl class="facts"><div><dt>9</dt><dd>quiz steps with Back and Cancel</dd></div><div><dt>1</dt><dd>tap to take a request</dd></div><div><dt>3</dt><dd>languages: EN, UK, RU</dd></div><div><dt>154</dt><dd>automated tests</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <div class="device">
+          <video class="hero__video" src="../assets/media/en/hero-loop.mp4" poster="../assets/media/en/hero-poster.webp" width="720" height="900"
+            autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture aria-label="Short loop from the demo video: the price, the card in the managers’ group and the chat with the client"></video>
+        </div>
+        <figcaption class="badge">Demo project: CleanNest and its clients are fictional</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="task" aria-labelledby="task-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="task-title"><span class="num">1</span>Task</h2>
+        <p class="lead">CleanNest cleans flats and offices. Requests came in as private messages, got lost between managers, and the owner had no overview: who took what, what was done, what was cancelled.</p>
+      </div>
+      <ul class="checks"><li>Collect everything a manager needs in one go: type of cleaning, area, address, date, photos, name and phone.</li><li>Show the client an approximate price before the request is sent.</li><li>Deliver every request to the managers’ group and let exactly one manager take it, so two people never call the same client.</li><li>Let managers talk to the client without giving out their personal accounts.</li><li>Remind the team when nobody takes a request, but only during working hours.</li><li>Keep a copy of every request in a Google Sheet for the owner.</li><li>Work in English, Ukrainian and Russian.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <h2 id="solution-title"><span class="num">2</span>Solution</h2>
+      <p class="lead narrow">A Telegram bot in Python. The logic lives in a separate core that knows nothing about Telegram, so requests can later come from another messenger or a landing page through the same code.</p>
+      <div class="features"><article class="feature"><span class="feature__icon" aria-hidden="true">🧹</span><h3>Quiz with a price</h3><p>Nine short steps with buttons, Back and Cancel. The phone number is checked, photos are optional. At the end, a summary and a price “from X €” calculated from the tariffs in the settings.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📋</span><h3>Card in the group</h3><p>Every request arrives in the managers’ group as a card with photos. «Take» puts the manager’s name on it. The card is updated in place, never duplicated.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">💬</span><h3>Chat through the bot</h3><p>The manager replies from the card and the client gets the message from CleanNest. The client’s answers come back to the group as a reply to the card.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🔄</span><h3>Statuses and cancellation</h3><p>New → In progress → Done, Rejected or Cancelled. The client sees every change, can cancel a new request or ask to cancel one that is already taken.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">⏰</span><h3>Working hours</h3><p>Mon–Fri 09:00–17:00 in the business time zone. Reminders after 15 and 30 working minutes, a 09:00 digest of off-hours requests, a clear reply to clients who write at night.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📊</span><h3>Google Sheets and /stats</h3><p>One row per request, updated on every status change through a queue that survives a Google outage. The owner gets /stats: requests, types, results and the average time to take.</p></article></div>
+      <h3 class="sub">Screens</h3>
+      <p class="muted">Scenes from the demo video. Click a screen to enlarge it.</p>
+      <ul class="shots"><li><button class="shot" type="button" data-full="../assets/media/en/01-quiz.webp" data-caption="The quiz: buttons on every step" aria-label="Enlarge: The quiz: buttons on every step"><img src="../assets/media/en/01-quiz-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The quiz: buttons on every step"></button><p>The quiz: buttons on every step</p></li><li><button class="shot" type="button" data-full="../assets/media/en/02-price.webp" data-caption="Summary and an approximate price" aria-label="Enlarge: Summary and an approximate price"><img src="../assets/media/en/02-price-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Summary and an approximate price"></button><p>Summary and an approximate price</p></li><li><button class="shot" type="button" data-full="../assets/media/en/03-card.webp" data-caption="The request card in the managers’ group" aria-label="Enlarge: The request card in the managers’ group"><img src="../assets/media/en/03-card-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The request card in the managers’ group"></button><p>The request card in the managers’ group</p></li><li><button class="shot" type="button" data-full="../assets/media/en/04-take.webp" data-caption="Taken in one tap, the client is notified" aria-label="Enlarge: Taken in one tap, the client is notified"><img src="../assets/media/en/04-take-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Taken in one tap, the client is notified"></button><p>Taken in one tap, the client is notified</p></li><li><button class="shot" type="button" data-full="../assets/media/en/05-chat.webp" data-caption="Chat with the client through the bot" aria-label="Enlarge: Chat with the client through the bot"><img src="../assets/media/en/05-chat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Chat with the client through the bot"></button><p>Chat with the client through the bot</p></li><li><button class="shot" type="button" data-full="../assets/media/en/06-status.webp" data-caption="The client sees every status" aria-label="Enlarge: The client sees every status"><img src="../assets/media/en/06-status-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="The client sees every status"></button><p>The client sees every status</p></li><li><button class="shot" type="button" data-full="../assets/media/en/07-sheet.webp" data-caption="Every request is copied to Google Sheets" aria-label="Enlarge: Every request is copied to Google Sheets"><img src="../assets/media/en/07-sheet-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Every request is copied to Google Sheets"></button><p>Every request is copied to Google Sheets</p></li><li><button class="shot" type="button" data-full="../assets/media/en/08-more.webp" data-caption="Reminders, morning digest, 3 languages, /stats" aria-label="Enlarge: Reminders, morning digest, 3 languages, /stats"><img src="../assets/media/en/08-more-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Reminders, morning digest, 3 languages, /stats"></button><p>Reminders, morning digest, 3 languages, /stats</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title"><span class="num">▶</span>Demo video</h2>
+      <p class="lead narrow">44 seconds: the path of one request, from /start to its row in Google Sheets. The animation is based on a screencast of the working bot.</p>
+      <div class="player">
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" playsinline poster="../assets/media/en/poster.webp" width="1920" height="1080" aria-label="Demo video of the CleanNest bot, 16:9">
+          <source src="../assets/media/en/promo-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title"><span class="num">3</span>How a request flows</h2>
+      <p class="lead narrow">Six steps, two chats and one table. Nothing gets lost: every step is saved in the database first.</p>
+      <ol class="flow"><li><span class="flow__icon" aria-hidden="true">🙋</span><h3>Client</h3><p>/start, a 9-step quiz, an approximate price, consent and «Send».</p></li><li><span class="flow__icon" aria-hidden="true">📥</span><h3>Request №N</h3><p>Saved in SQLite. The client gets the number, and off-hours also the working hours.</p></li><li><span class="flow__icon" aria-hidden="true">👥</span><h3>Managers’ group</h3><p>A card with photos and the «Take» button. Reminders if nobody takes it.</p></li><li><span class="flow__icon" aria-hidden="true">✋</span><h3>Take</h3><p>The first manager to tap gets the request. The client is told that a manager has taken it.</p></li><li><span class="flow__icon" aria-hidden="true">💬</span><h3>Chat</h3><p>Messages go through the bot, the manager’s account stays private. Then Done, Rejected or Cancelled.</p></li><li><span class="flow__icon" aria-hidden="true">📊</span><h3>Google Sheets</h3><p>The row is added and updated through a queue with retries.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <h2 id="arch-title"><span class="num">4</span>Architecture</h2>
+      <p class="lead narrow">Telegram is only an adapter. Requests, statuses, prices, working hours and access rules live in the core, so a request from another messenger or a landing page goes through the same code.</p>
+      <div class="arch">
+        <div class="arch__col"><div class="node node--tg"><strong>Telegram</strong><span>clients and the managers’ group</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node "><strong>Telegram adapter</strong><span>aiogram 3: quiz, cards, chat relay, group membership check before every action</span></div><div class="node "><strong>Scheduler</strong><span>APScheduler: reminders, the 09:00 digest, the Google Sheets queue</span></div><div class="node node--next"><strong>Another messenger, landing page</strong><span>a new adapter, the same core</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node node--core"><strong>Core</strong>
+          <em>no Telegram imports</em><ul><li>requests</li><li>prices</li><li>statuses</li><li>working hours</li><li>access</li><li>translations</li><li>/stats</li></ul></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col arch__col--two"><div class="node node--db"><strong>SQLite</strong><span>requests, photos, messages, status history, settings</span></div><div class="node node--sheet"><strong>Google Sheets</strong><span>a copy for the owner through a service account</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="sec-title"><span class="num">5</span>Security and data</h2>
+        <p class="lead"><a href="../privacy/#en">Privacy policy →</a></p>
+      </div>
+      <ul class="checks checks--lock"><li>Only members of the managers’ group can take requests and reply to clients. Membership is checked before every action, not just by hiding buttons.</li><li>Status buttons work only for the manager who took the request and for the owner.</li><li>The client gives consent before sending a request, and the time of consent is saved. The link to the privacy policy is right in the quiz.</li><li>Every SQL query is static with parameters. Nothing from the chat is ever executed.</li><li>The bot token and the Google key are kept in .env and secrets/ and never appear in logs.</li><li>Text fields have length limits, and the phone number is validated.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="result" aria-labelledby="result-title">
+    <div class="wrap">
+      <h2 id="result-title"><span class="num">6</span>Result</h2>
+      <p class="lead narrow">Requests no longer get lost: each one has a number, a responsible manager and a status, and the owner sees everything in one table.</p>
+      <dl class="stats"><div class="stat"><dt>1 tap</dt><dd>to take a request, and only one manager gets it</dd></div><div class="stat"><dt>15 / 30</dt><dd>working minutes to a reminder in the group and to the owner</dd></div><div class="stat"><dt>154</dt><dd>automated tests (pytest): prices, working hours, statuses, access</dd></div><div class="stat"><dt>Queue</dt><dd>if Google Sheets is unavailable, the row is not lost but sent later</dd></div></dl>
+      <h3 class="sub">Stack</h3>
+      <ul class="chips"><li>Python 3.12</li><li>aiogram 3</li><li>SQLite (aiosqlite)</li><li>APScheduler</li><li>Google Sheets API (gspread)</li><li>phonenumbers</li><li>pytest</li><li>Telegram Bot API</li></ul>
+      <div class="order">
+        <div><h3>Need a bot like this for your business?</h3><p>Requests, a price calculator, a managers’ group and Google Sheets: for cleaning, repairs, beauty salons or any service business.</p></div>
+        <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Contact me to order ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>Demo project for a portfolio. CleanNest, its clients and requests are fictional.</p>
+    <div class="footer__links"><a href="../privacy/#en">Privacy policy</a><nav class="langs" aria-label="Page language"><a href="../en/" hreflang="en" lang="en" aria-current="page" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" data-lang="ru">RU</a></nav></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Screens">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Close">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Previous screen">‹</button>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Next screen">›</button>
+</dialog>
+</body>
+</html>
