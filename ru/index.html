@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanNest — Telegram-бот для заявок на уборку · Кейс</title>
+<meta name="description" content="Кейс: Telegram-бот для клининговой компании. Квиз из 9 шагов с примерной ценой, карточка заявки в группе менеджеров, переписка с клиентом через бота, статусы, напоминания в рабочее время и копия в Google Таблице. Три языка.">
+<link rel="canonical" href="https://kislxta.github.io/cleannest-telegram-bot/ru/">
+<link rel="alternate" hreflang="en" href="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<link rel="alternate" hreflang="uk" href="https://kislxta.github.io/cleannest-telegram-bot/uk/">
+<link rel="alternate" hreflang="ru" href="https://kislxta.github.io/cleannest-telegram-bot/ru/">
+<link rel="alternate" hreflang="x-default" href="https://kislxta.github.io/cleannest-telegram-bot/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CleanNest — Telegram-бот для заявок на уборку · Кейс">
+<meta property="og:description" content="Кейс: Telegram-бот для клининговой компании. Квиз из 9 шагов с примерной ценой, карточка заявки в группе менеджеров, переписка с клиентом через бота, статусы, напоминания в рабочее время и копия в Google Таблице. Три языка.">
+<meta property="og:url" content="https://kislxta.github.io/cleannest-telegram-bot/ru/">
+<meta property="og:image" content="https://kislxta.github.io/cleannest-telegram-bot/assets/media/ru/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#EAF3FC">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти к содержанию</a>
+<div class="bubbles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+<header class="header">
+  <div class="wrap header__row">
+    <a class="logo" href="./" aria-label="CleanNest"><img src="../assets/favicon.svg" width="36" height="36" alt=""><span>Clean<i>Nest</i></span></a>
+    <nav class="nav"><ul><li><a href="#task">Задача</a></li><li><a href="#solution">Решение</a></li><li><a href="#demo">Демо</a></li><li><a href="#flow">Как это работает</a></li><li><a href="#architecture">Архитектура</a></li><li><a href="#result">Результат</a></li></ul></nav>
+    <nav class="langs" aria-label="Язык страницы"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="page" data-lang="ru">RU</a></nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow">Кейс · Python · aiogram 3 · Google Таблицы</p>
+        <h1>Заявки на уборку из Telegram сразу к менеджерам</h1>
+        <p class="lead">Клиент отвечает на короткий квиз и сразу видит примерную цену. Заявка приходит в группу менеджеров карточкой: взять в одно касание, переписка с клиентом через бота, каждый статус виден клиенту, а копия попадает в Google Таблицу владельца.</p>
+        <div class="cta">
+          <a class="btn btn--primary" href="#demo">▶ Смотреть демо</a>
+          <a class="btn btn--ghost" href="#flow">Как идёт заявка</a>
+          <a class="btn btn--contact" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Связаться для заказа ↗</a>
+        </div>
+        <dl class="facts"><div><dt>9</dt><dd>шагов квиза с «Назад» и «Отмена»</dd></div><div><dt>1</dt><dd>касание, чтобы взять заявку</dd></div><div><dt>3</dt><dd>языка: EN, UK, RU</dd></div><div><dt>154</dt><dd>автотеста</dd></div></dl>
+      </div>
+      <figure class="hero__media">
+        <div class="device">
+          <video class="hero__video" src="../assets/media/ru/hero-loop.mp4" poster="../assets/media/ru/hero-poster.webp" width="720" height="900"
+            autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture aria-label="Короткий фрагмент демо-ролика: цена, карточка в группе менеджеров и переписка с клиентом"></video>
+        </div>
+        <figcaption class="badge">Демо-проект: CleanNest и клиенты вымышлены</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="task" aria-labelledby="task-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="task-title"><span class="num">1</span>Задача</h2>
+        <p class="lead">CleanNest убирает квартиры и офисы. Заявки приходили в личные сообщения, терялись между менеджерами, а владелец не видел общей картины: кто что взял, что сделано, что отменено.</p>
+      </div>
+      <ul class="checks"><li>Собрать за один раз всё, что нужно менеджеру: тип уборки, площадь, адрес, дату, фото, имя и телефон.</li><li>Показать клиенту примерную цену до отправки заявки.</li><li>Отправлять каждую заявку в группу менеджеров и давать взять её ровно одному, чтобы двое не звонили одному клиенту.</li><li>Дать менеджерам общаться с клиентом, не раскрывая личных аккаунтов.</li><li>Напоминать команде, если заявку никто не взял, но только в рабочее время.</li><li>Хранить копию каждой заявки в Google Таблице для владельца.</li><li>Работать на английском, украинском и русском.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <h2 id="solution-title"><span class="num">2</span>Решение</h2>
+      <p class="lead narrow">Telegram-бот на Python. Логика живёт в отдельном ядре, которое ничего не знает о Telegram, поэтому потом заявки можно принимать и из другого мессенджера или с лендинга через тот же код.</p>
+      <div class="features"><article class="feature"><span class="feature__icon" aria-hidden="true">🧹</span><h3>Квиз с ценой</h3><p>Девять коротких шагов с кнопками «Назад» и «Отмена». Телефон проверяется, фото по желанию. В конце сводка и цена «от X €» по тарифам из настроек.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📋</span><h3>Карточка в группе</h3><p>Каждая заявка приходит в группу менеджеров карточкой с фото. «Взять» ставит на неё имя менеджера. Карточка обновляется на месте и не дублируется.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">💬</span><h3>Переписка через бота</h3><p>Менеджер отвечает из карточки, а клиент получает сообщение от CleanNest. Ответы клиента приходят в группу ответом на карточку.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">🔄</span><h3>Статусы и отмена</h3><p>Новая → В работе → Выполнена, Отказ или Отменена. Клиент видит каждое изменение, может отменить новую заявку или попросить отменить уже взятую.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">⏰</span><h3>Рабочее время</h3><p>Пн–пт 09:00–17:00 по поясу бизнеса. Напоминания через 15 и 30 рабочих минут, в 09:00 сводка заявок нерабочего времени, понятный ответ тем, кто пишет ночью.</p></article><article class="feature"><span class="feature__icon" aria-hidden="true">📊</span><h3>Google Таблица и /stats</h3><p>Одна строка на заявку, обновляется при каждой смене статуса, через очередь, которая переживает сбой Google. Владельцу /stats: заявки, типы, итоги и среднее время до «Взять».</p></article></div>
+      <h3 class="sub">Экраны</h3>
+      <p class="muted">Кадры из демо-ролика. Нажмите на экран, чтобы увеличить.</p>
+      <ul class="shots"><li><button class="shot" type="button" data-full="../assets/media/ru/01-quiz.webp" data-caption="Квиз: кнопки на каждом шаге" aria-label="Увеличить: Квиз: кнопки на каждом шаге"><img src="../assets/media/ru/01-quiz-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Квиз: кнопки на каждом шаге"></button><p>Квиз: кнопки на каждом шаге</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/02-price.webp" data-caption="Сводка и примерная цена" aria-label="Увеличить: Сводка и примерная цена"><img src="../assets/media/ru/02-price-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Сводка и примерная цена"></button><p>Сводка и примерная цена</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/03-card.webp" data-caption="Карточка заявки в группе менеджеров" aria-label="Увеличить: Карточка заявки в группе менеджеров"><img src="../assets/media/ru/03-card-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Карточка заявки в группе менеджеров"></button><p>Карточка заявки в группе менеджеров</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/04-take.webp" data-caption="Взяли в одно касание, клиент получил уведомление" aria-label="Увеличить: Взяли в одно касание, клиент получил уведомление"><img src="../assets/media/ru/04-take-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Взяли в одно касание, клиент получил уведомление"></button><p>Взяли в одно касание, клиент получил уведомление</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/05-chat.webp" data-caption="Переписка с клиентом через бота" aria-label="Увеличить: Переписка с клиентом через бота"><img src="../assets/media/ru/05-chat-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Переписка с клиентом через бота"></button><p>Переписка с клиентом через бота</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/06-status.webp" data-caption="Клиент видит каждый статус" aria-label="Увеличить: Клиент видит каждый статус"><img src="../assets/media/ru/06-status-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Клиент видит каждый статус"></button><p>Клиент видит каждый статус</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/07-sheet.webp" data-caption="Каждая заявка копируется в Google Таблицу" aria-label="Увеличить: Каждая заявка копируется в Google Таблицу"><img src="../assets/media/ru/07-sheet-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Каждая заявка копируется в Google Таблицу"></button><p>Каждая заявка копируется в Google Таблицу</p></li><li><button class="shot" type="button" data-full="../assets/media/ru/08-more.webp" data-caption="Напоминания, утренняя сводка, 3 языка, /stats" aria-label="Увеличить: Напоминания, утренняя сводка, 3 языка, /stats"><img src="../assets/media/ru/08-more-800.webp" width="800" height="450" loading="lazy" decoding="async" alt="Напоминания, утренняя сводка, 3 языка, /stats"></button><p>Напоминания, утренняя сводка, 3 языка, /stats</p></li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="demo" aria-labelledby="demo-title">
+    <div class="wrap">
+      <h2 id="demo-title"><span class="num">▶</span>Демо-ролик</h2>
+      <p class="lead narrow">44 секунды: путь одной заявки от /start до её строки в Google Таблице. Анимация сделана по записи экрана работающего бота.</p>
+      <div class="player">
+        <video controls controlslist="nodownload noplaybackrate" disablepictureinpicture preload="none" playsinline poster="../assets/media/ru/poster.webp" width="1920" height="1080" aria-label="Демо-ролик бота CleanNest, 16:9">
+          <source src="../assets/media/ru/promo-16x9.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow" aria-labelledby="flow-title">
+    <div class="wrap">
+      <h2 id="flow-title"><span class="num">3</span>Как идёт заявка</h2>
+      <p class="lead narrow">Шесть шагов, два чата и одна таблица. Ничего не теряется: каждый шаг сначала сохраняется в базе.</p>
+      <ol class="flow"><li><span class="flow__icon" aria-hidden="true">🙋</span><h3>Клиент</h3><p>/start, квиз из 9 шагов, примерная цена, согласие и «Отправить».</p></li><li><span class="flow__icon" aria-hidden="true">📥</span><h3>Заявка №N</h3><p>Сохраняется в SQLite. Клиент получает номер, а в нерабочее время ещё и часы работы.</p></li><li><span class="flow__icon" aria-hidden="true">👥</span><h3>Группа менеджеров</h3><p>Карточка с фото и кнопкой «Взять». Напоминания, если никто не взял.</p></li><li><span class="flow__icon" aria-hidden="true">✋</span><h3>Взять</h3><p>Заявку получает тот, кто нажал первым. Клиенту приходит сообщение, что заявку взял менеджер.</p></li><li><span class="flow__icon" aria-hidden="true">💬</span><h3>Переписка</h3><p>Сообщения идут через бота, аккаунт менеджера скрыт. Затем Выполнена, Отказ или Отменена.</p></li><li><span class="flow__icon" aria-hidden="true">📊</span><h3>Google Таблица</h3><p>Строка добавляется и обновляется через очередь с повторами.</p></li></ol>
+    </div>
+  </section>
+
+  <section class="section" id="architecture" aria-labelledby="arch-title">
+    <div class="wrap">
+      <h2 id="arch-title"><span class="num">4</span>Архитектура</h2>
+      <p class="lead narrow">Telegram здесь только адаптер. Заявки, статусы, цены, рабочее время и права доступа живут в ядре, поэтому заявка из другого мессенджера или с лендинга пройдёт через тот же код.</p>
+      <div class="arch">
+        <div class="arch__col"><div class="node node--tg"><strong>Telegram</strong><span>клиенты и группа менеджеров</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node "><strong>Telegram-адаптер</strong><span>aiogram 3: квиз, карточки, пересылка переписки, проверка участия в группе перед каждым действием</span></div><div class="node "><strong>Планировщик</strong><span>APScheduler: напоминания, сводка в 09:00, очередь Google Таблицы</span></div><div class="node node--next"><strong>Другой мессенджер, лендинг</strong><span>новый адаптер, то же ядро</span></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col"><div class="node node--core"><strong>Ядро</strong>
+          <em>без импортов Telegram</em><ul><li>заявки</li><li>цены</li><li>статусы</li><li>рабочее время</li><li>доступ</li><li>переводы</li><li>/stats</li></ul></div></div>
+        <div class="arrow" aria-hidden="true"></div>
+        <div class="arch__col arch__col--two"><div class="node node--db"><strong>SQLite</strong><span>заявки, фото, переписка, история статусов, настройки</span></div><div class="node node--sheet"><strong>Google Таблица</strong><span>копия для владельца через сервисный аккаунт</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="security" aria-labelledby="sec-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="sec-title"><span class="num">5</span>Безопасность и данные</h2>
+        <p class="lead"><a href="../privacy/#ru">Политика конфиденциальности →</a></p>
+      </div>
+      <ul class="checks checks--lock"><li>Брать заявки и отвечать клиентам могут только участники группы менеджеров. Участие проверяется перед каждым действием, а не только скрытием кнопок.</li><li>Кнопки статусов работают только у менеджера, который взял заявку, и у владельца.</li><li>Перед отправкой заявки клиент даёт согласие, время согласия сохраняется. Ссылка на политику конфиденциальности есть прямо в квизе.</li><li>Все SQL-запросы статичные, с параметрами. Ничего из чата не выполняется.</li><li>Токен бота и ключ Google лежат в .env и secrets/ и не попадают в логи.</li><li>У текстовых полей есть лимиты длины, номер телефона проверяется.</li></ul>
+    </div>
+  </section>
+
+  <section class="section" id="result" aria-labelledby="result-title">
+    <div class="wrap">
+      <h2 id="result-title"><span class="num">6</span>Результат</h2>
+      <p class="lead narrow">Заявки больше не теряются: у каждой есть номер, ответственный менеджер и статус, а владелец видит всё в одной таблице.</p>
+      <dl class="stats"><div class="stat"><dt>1 касание</dt><dd>чтобы взять заявку, и получит её только один менеджер</dd></div><div class="stat"><dt>15 / 30</dt><dd>рабочих минут до напоминания в группе и владельцу</dd></div><div class="stat"><dt>154</dt><dd>автотеста (pytest): цены, рабочее время, статусы, доступ</dd></div><div class="stat"><dt>Очередь</dt><dd>если Google Таблица недоступна, строка не теряется, а уходит позже</dd></div></dl>
+      <h3 class="sub">Стек</h3>
+      <ul class="chips"><li>Python 3.12</li><li>aiogram 3</li><li>SQLite (aiosqlite)</li><li>APScheduler</li><li>Google Sheets API (gspread)</li><li>phonenumbers</li><li>pytest</li><li>Telegram Bot API</li></ul>
+      <div class="order">
+        <div><h3>Нужен такой бот для вашего бизнеса?</h3><p>Заявки, калькулятор цены, группа менеджеров и Google Таблица: для клининга, ремонта, салонов красоты и любых услуг.</p></div>
+        <a class="btn btn--primary" href="https://www.upwork.com/freelancers/~0134814cbc7f4d87c8" target="_blank" rel="noopener">Связаться для заказа ↗</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__row">
+    <p>Демо-проект для портфолио. CleanNest, клиенты и заявки вымышлены.</p>
+    <div class="footer__links"><a href="../privacy/#ru">Политика конфиденциальности</a><nav class="langs" aria-label="Язык страницы"><a href="../en/" hreflang="en" lang="en" data-lang="en">EN</a><a href="../uk/" hreflang="uk" lang="uk" data-lang="uk">UK</a><a href="../ru/" hreflang="ru" lang="ru" aria-current="page" data-lang="ru">RU</a></nav></div>
+  </div>
+</footer>
+
+<dialog class="lightbox" aria-label="Экраны">
+  <figure><img alt=""><figcaption></figcaption></figure>
+  <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Закрыть">×</button>
+  <button class="lb-btn lb-prev" type="button" data-lb="prev" aria-label="Предыдущий экран">‹</button>
+  <button class="lb-btn lb-next" type="button" data-lb="next" aria-label="Следующий экран">›</button>
+</dialog>
+</body>
+</html>
